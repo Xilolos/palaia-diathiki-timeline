@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Παλαιά Διαθήκη – Χρονολόγιο & Βοήθημα Μελέτης</title>
+  <meta name="description" content="Διαδραστικό χρονολόγιο γεγονότων και συγγραφής βιβλίων της Παλαιάς Διαθήκης. Βοήθημα για σπουδή της Αγίας Γραφής.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────── -->
+<header>
+  <span class="header-cross">✠</span>
+  <h1>Παλαιά Διαθήκη</h1>
+  <p class="subtitle">Χρονολόγιο Γεγονότων · Χρονολόγιο Συγγραφής · Βιβλία</p>
+  <p class="source-note">Κείμενο Αγίας Γραφής: <a href="https://www.bibles.gr/palaia.html" target="_blank" rel="noopener">bibles.gr</a></p>
+</header>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav>
+  <button class="nav-btn active" data-section="hist-timeline">📜 Ιστορικό Timeline</button>
+  <button class="nav-btn" data-section="writing-timeline">✍️ Timeline Συγγραφής</button>
+  <button class="nav-btn" data-section="books-section">📚 Βιβλία ΠΔ</button>
+  <button class="nav-btn" data-section="about-section">ℹ️ Σχετικά</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 1 – Historical Timeline
+════════════════════════════════════════════════════════ -->
+<section id="hist-timeline" class="section active">
+  <h2 class="section-title">Ιστορικό Χρονολόγιο Παλαιάς Διαθήκης</h2>
+  <p class="section-desc">
+    Τα κύρια γεγονότα που περιγράφονται στα βιβλία της Παλαιάς Διαθήκης, από τη Δημιουργία
+    έως τη Μακκαβαϊκή εξέγερση. Κάντε κλικ σε κάθε γεγονός για περισσότερες πληροφορίες.
+  </p>
+
+  <div class="filter-bar" id="hist-filter-bar"></div>
+
+  <div class="timeline-wrap" id="hist-timeline-container"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 2 – Writing Timeline
+════════════════════════════════════════════════════════ -->
+<section id="writing-timeline" class="section">
+  <h2 class="section-title">Πότε Γράφτηκαν τα Βιβλία;</h2>
+  <p class="section-desc">
+    Οπτική αναπαράσταση των χρονολογιών συγγραφής κάθε βιβλίου, βάσει παραδοσιακής και
+    επιστημονικής χρονολόγησης. Περάστε το ποντίκι πάνω από κάθε μπάρα για λεπτομέρειες.
+    Οι χρονολογίες είναι κατά προσέγγιση.
+  </p>
+
+  <div style="margin-bottom:20px">
+    <p style="font-size:.82rem;color:var(--text-dim);line-height:1.7">
+      <strong style="color:var(--text-muted)">Σημείωση:</strong> Κάθε μπάρα δείχνει το εύρος χρονολόγησης
+      ενός βιβλίου βάσει σύγχρονης βιβλικής κριτικής (αρχή = νωρίτερη πιθανή, τέλος = αργότερη).
+      Η παραδοσιακή εκκλησιαστική άποψη παρατίθεται στην κάρτα κάθε βιβλίου.
+    </p>
+  </div>
+
+  <!-- Period legend -->
+  <div class="wt-period-labels" id="wt-period-legend"></div>
+
+  <div class="filter-bar" id="writing-filter-bar"></div>
+
+  <div class="writing-timeline-wrap" id="writing-timeline-container"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 3 – Books
+════════════════════════════════════════════════════════ -->
+<section id="books-section" class="section">
+  <h2 class="section-title">Τα Βιβλία της Παλαιάς Διαθήκης</h2>
+  <p class="section-desc">
+    Όλα τα βιβλία του Ορθόδοξου Κανόνα (LXX) με πληροφορίες για τον συγγραφέα, τη χρονολόγηση
+    και τα κύρια θέματά τους. Κάντε κλικ σε κάθε βιβλίο για αναλυτικές πληροφορίες.
+  </p>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="book-search" class="search-input" placeholder="Αναζήτηση βιβλίου, συγγραφέα...">
+  </div>
+
+  <div class="books-grid" id="books-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 4 – About
+════════════════════════════════════════════════════════ -->
+<section id="about-section" class="section">
+  <h2 class="section-title">Σχετικά με αυτό το Βοήθημα</h2>
+  <div class="about-content">
+    <p>
+      Αυτό το site δημιουργήθηκε ως βοήθημα για την ιδιωτική μελέτη της <strong>Παλαιάς Διαθήκης</strong>.
+      Συνδυάζει δύο χρονολόγια και έναν κατάλογο βιβλίων για να βοηθήσει τον μελετητή να κατανοήσει
+      το ιστορικό και λογοτεχνικό πλαίσιο της Αγίας Γραφής.
+    </p>
+
+    <h3>Τα Δύο Χρονολόγια</h3>
+    <ul>
+      <li><strong>Ιστορικό Timeline:</strong> Τα γεγονότα όπως τα περιγράφουν τα βιβλία της ΠΔ –
+        από τη Δημιουργία (~4000 π.Χ. κατά την παραδοσιακή χρονολόγηση) έως τους Μακκαβαίους (165 π.Χ.).</li>
+      <li><strong>Timeline Συγγραφής:</strong> Πότε (κατά προσέγγιση) γράφτηκαν τα ίδια τα βιβλία –
+        βάσει σύγχρονης βιβλικής κριτικής. Διαφέρει συχνά σημαντικά από τα γεγονότα που περιγράφουν.</li>
+    </ul>
+
+    <h3>Βιβλικός Κανόνας</h3>
+    <p>
+      Το site ακολουθεί τον <strong>Ορθόδοξο Κανόνα</strong> (Σεπτουαγίντα / LXX) που περιλαμβάνει
+      τα δευτεροκανονικά βιβλία (Τωβίτ, Ιουδίθ, Σοφία Σολομώντος, Σοφία Σειράχ, Βαρούχ,
+      Α΄–Γ΄ Μακκαβαίων, κ.ά.). Αυτά απουσιάζουν από τον Εβραϊκό / Προτεσταντικό Κανόνα.
+    </p>
+
+    <h3>Χρονολογήσεις</h3>
+    <p>
+      Παρατίθενται <em>δύο</em> χρονολογήσεις για κάθε βιβλίο:
+    </p>
+    <ul>
+      <li><strong>Παραδοσιακή:</strong> Η άποψη της εκκλησιαστικής παράδοσης (Ορθόδοξη, Καθολική).</li>
+      <li><strong>Επιστημονική:</strong> Η άποψη της σύγχρονης βιβλικής κριτικής και αρχαιολογίας.</li>
+    </ul>
+    <p>
+      Οι χρονολογήσεις είναι κατά προσέγγιση και υπόκεινται σε επιστημονική συζήτηση.
+    </p>
+
+    <h3>Πηγές</h3>
+    <ul>
+      <li>Ελληνικό Βιβλικό Κείμενο: <a href="https://www.bibles.gr/palaia.html" target="_blank">bibles.gr</a> (Παλαιά Διαθήκη, LXX)</li>
+      <li>Χρονολογήσεις: Βάσει πρότυπων ακαδημαϊκών εισαγωγών βιβλικής θεολογίας</li>
+    </ul>
+
+    <h3>Σκοπός</h3>
+    <p>
+      Το βοήθημα αυτό απευθύνεται σε όσους θέλουν να κατανοήσουν τη <em>δομή</em> και τη
+      <em>χρονική τοποθέτηση</em> της ΠΔ. Δεν αντικαθιστά την ανάγνωση του ίδιου του κειμένου –
+      για αυτό επισκεφτείτε το <a href="https://www.bibles.gr" target="_blank">bibles.gr</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ── Book Modal ──────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="book-modal"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Build period legend after DOM+data loaded
+  document.addEventListener('DOMContentLoaded', () => {
+    const legend = document.getElementById('wt-period-legend');
+    if (legend && typeof WRITING_PERIODS !== 'undefined') {
+      legend.innerHTML = WRITING_PERIODS.map(p =>
+        `<span class="wt-period-label" style="background:${p.color}22;color:${p.color};border:1px solid ${p.color}44">${p.label}</span>`
+      ).join('');
+    }
+  });
+</script>
+</body>
+</html>
