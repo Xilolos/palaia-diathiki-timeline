@@ -11,7 +11,6 @@
 
 <!-- ── Header ─────────────────────────────────────────── -->
 <header>
-  <span class="header-cross">✠</span>
   <h1>Παλαιά Διαθήκη</h1>
   <p class="subtitle">Χρονολόγιο Γεγονότων · Χρονολόγιο Συγγραφής · Βιβλία</p>
   <p class="source-note">Κείμενο Αγίας Γραφής: <a href="https://www.bibles.gr/palaia.html" target="_blank" rel="noopener">bibles.gr</a></p>
@@ -36,6 +35,12 @@
   </p>
 
   <div class="filter-bar" id="hist-filter-bar"></div>
+
+  <div class="zoom-bar">
+    <button class="zoom-btn active" id="zoom-basic" onclick="setZoom(false)">📍 Κύρια γεγονότα</button>
+    <button class="zoom-btn" id="zoom-detail" onclick="setZoom(true)">🔍 Αναλυτικό timeline</button>
+    <span class="zoom-count" id="zoom-count"></span>
+  </div>
 
   <div class="timeline-wrap" id="hist-timeline-container"></div>
 </section>
@@ -64,7 +69,7 @@
 
   <div class="filter-bar" id="writing-filter-bar"></div>
 
-  <div class="writing-timeline-wrap" id="writing-timeline-container"></div>
+  <div class="gantt-wrap" id="gantt-container"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════════
